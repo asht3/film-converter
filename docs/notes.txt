@@ -1,0 +1,48 @@
+film-restorer-api/
+├── package.json                    # Dependencies & scripts
+├── .env.example                    # Environment variables template
+├── .gitignore                      # Git ignore rules
+├── README.md                       # Project documentation
+│
+├── src/                            # Source code
+│   ├── app.js                      # Express app configuration
+│   ├── server.js                   // Server initialization
+│   │
+│   ├── controllers/                // Route handlers
+│   │   ├── filmController.js      // Main processing endpoints
+│   │   └── healthController.js    // Health check endpoints
+│   │
+│   ├── services/                  // Business logic
+│   │   ├── filmProcessor.js       // Core inversion algorithms
+│   │   ├── imageService.js        // Image I/O operations
+│   │   └── validationService.js   // Input validation
+│   │
+│   ├── middlewares/               // Express middlewares
+│   │   ├── errorHandler.js        // Global error handling
+│   │   ├── fileUpload.js          // File upload handling
+│   │   └── rateLimiter.js         // Request limiting
+│   │
+│   ├── utils/                     // Utilities & helpers
+│   │   ├── logger.js              // Logging utility
+│   │   ├── filmProfiles.js        // Film type configurations
+│   │   ├── colorMatrix.js         // Color transformation utilities
+│   │   └── fileUtils.js           // File system helpers
+│   │
+│   ├── routes/                    // API route definitions
+│   │   └── apiRoutes.js           // All API routes
+│   │
+│   └── tests/                     // Test files
+│       ├── unit/
+│       │   ├── filmProcessor.test.js
+│       │   └── validationService.test.js
+│       └── integration/
+│           └── apiRoutes.test.js
+│
+├── uploads/                       // Temporary upload directory
+├── config/                        // Configuration files
+│   ├── development.js            // Dev environment config
+│   └── production.js             // Production config
+│
+└── docs/                         // Documentation
+    ├── API.md                    // API documentation
+    └── ALGORITHM.md              // Algorithm explanation
