@@ -30,5 +30,20 @@
   },
   "engines": {
     "node": ">=16.0.0"
-  }
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asht3/negative-film-inverter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/asht3/negative-film-inverter/issues"
+  },
+  "homepage": "https://github.com/asht3/negative-film-inverter#readme"
 }
