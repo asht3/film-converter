@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Test Film Restorer API</h2>
+  <form id="uploadForm">
+    <input type="file" id="imageInput" accept="image/*" required>
+    <select id="filmType">
+      <option value="color_negative">Color Negative</option>
+      <option value="bw">Black & White</option>
+    </select>
+    <button type="submit">Process</button>
+  </form>
+  <img id="result" style="max-width: 500px; display: none;">
+  
+  <script>
+    document.getElementById('uploadForm').onsubmit = async (e) => {
+      e.preventDefault();
+      
+      const formData = new FormData();
+      formData.append('image', document.getElementById('imageInput').files[0]);
+      formData.append('filmType', document.getElementById('filmType').value);
+      
+      const response = await fetch('http://localhost:3000/api/invert', {
+        method: 'POST',
+        body: formData
+      });
+      
+      if (response.ok) {
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        document.getElementById('result').src = url;
+        document.getElementById('result').style.display = 'block';
+        
+        // Optional: trigger download
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'restored.jpg';
+        a.click();
+      }
+    };
+  </script>
+</body>
+</html>
