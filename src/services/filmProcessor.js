@@ -1,6 +1,6 @@
 const sharp = require('sharp');
 const filmProfiles = require('../utils/filmProfiles');
-// const logger = require('../utils/logger');
+const logger = require('../utils/logger');
 
 class FilmProcessor {
   /**
