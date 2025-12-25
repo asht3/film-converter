@@ -1,7 +1,3 @@
-const filmProcessor = require('../services/filmProcessor');
-const validationService = require('../services/validationService');
-const logger = require('../utils/logger');
-
 exports.invertNegative = async (req, res, next) => {
   try {
     // Validate request
@@ -11,20 +7,32 @@ exports.invertNegative = async (req, res, next) => {
 
     // Get parameters with defaults
     const filmType = req.body.filmType || 'color_negative';
-    const autoCorrect = req.body.autoCorrect !== 'false'; // Default true
+    const autoCorrect = req.body.autoCorrect !== 'false';
 
-    const processedImage = await filmProcessor.invertNegative(
+    // Process the image - now returns {buffer, format, mimeType}
+    const processedResult = await filmProcessor.invertNegative(
       req.file.buffer,
       filmType,
-      { autoCorrect }
+      { 
+        autoCorrect,
+        quality: req.body.quality || 90 
+      }
     );
 
-    // Send response
-    res.set('Content-Type', 'image/jpeg');
-    res.set('Content-Disposition', 'attachment; filename="restored.jpg"');
-    res.send(processedImage);
+    // Set appropriate headers based on format
+    const extension = processedResult.format;
+    const mimeType = processedResult.mimeType;
+    
+    res.set('Content-Type', mimeType);
+    res.set('Content-Disposition', `attachment; filename="restored.${extension}"`);
+    
+    // Add format info to headers
+    res.set('X-Image-Format', extension);
+    res.set('X-Processing-Time', `${Date.now() - startTime}ms`);
+    
+    res.send(processedResult.buffer);
 
-    logger.info(`Processed image: ${req.file.originalname}, type: ${filmType}`);
+    logger.info(`Processed ${req.file.originalname} -> ${extension}, type: ${filmType}`);
 
   } catch (error) {
     logger.error(`Processing error: ${error.message}`);

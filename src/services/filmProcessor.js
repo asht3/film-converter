@@ -22,6 +22,7 @@ class FilmProcessor {
 
       // Get image metadata
       const metadata = await pipeline.metadata();
+      const originalFormat = metadata.format;
       
       // Apply inversion based on film type
       let processedBuffer;
@@ -39,21 +40,89 @@ class FilmProcessor {
         processedBuffer = await this.autoColorCorrect(processedBuffer, metadata);
       }
 
-      // Convert back to JPEG
       const finalImage = sharp(processedBuffer, {
         raw: {
           width: metadata.width,
           height: metadata.height,
-          channels: 4 // RGBA
+          channels: 4
         }
-      }).jpeg({ quality: 90 });
+      });
 
-      return await finalImage.toBuffer();
+      // Apply format-specific settings based on original format
+      let outputBuffer;
+      switch (originalFormat) {
+        case 'jpeg':
+        case 'jpg':
+          outputBuffer = await finalImage
+            .jpeg({ 
+              quality: options.quality || 90,
+              progressive: true 
+            })
+            .toBuffer();
+          break;
+          
+        case 'png':
+          outputBuffer = await finalImage
+            .png({ 
+              compressionLevel: 9,
+              adaptiveFiltering: true 
+            })
+            .toBuffer();
+          break;
+        // TODO: implement TIFF handling
+        // case 'tiff':
+        // case 'tif':
+        //   outputBuffer = await finalImage
+        //     .tiff({ 
+        //       compression: 'lzw',
+        //       quality: 100 
+        //     })
+        //     .toBuffer();
+        //   break;
+          
+        default:
+          // Fallback to JPEG for unknown formats
+          outputBuffer = await finalImage
+            .jpeg({ quality: 90 })
+            .toBuffer();
+      }
+      
+      return {
+        buffer: outputBuffer,
+        format: originalFormat,
+        mimeType: this.getMimeType(originalFormat)
+      };
+
+      // Convert back to JPEG (REMOVE FOR NOW)
+      // const finalImage = sharp(processedBuffer, {
+      //   raw: {
+      //     width: metadata.width,
+      //     height: metadata.height,
+      //     channels: 4 // RGBA
+      //   }
+      // }).jpeg({ quality: 90 });
+
+      // return await finalImage.toBuffer();
 
     } catch (error) {
       logger.error(`Processing failed: ${error.message}`);
       throw error;
     }
+  }
+
+  /**
+   * Get MIME type based on image format
+   */
+  getMimeType(format) {
+    const mimeTypes = {
+      jpeg: 'image/jpeg',
+      jpg: 'image/jpeg',
+      png: 'image/png',
+      tiff: 'image/tiff',
+      tif: 'image/tiff',
+      webp: 'image/webp'
+    };
+    return mimeTypes[format] || 'image/jpeg';
   }
 
   /**
