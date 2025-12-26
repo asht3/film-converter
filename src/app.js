@@ -3,7 +3,9 @@ const cors = require('cors');
 const helmet = require('helmet');
 const apiRoutes = require('./routes/apiRoutes');
 const errorHandler = require('./middlewares/errorHandler');
-const rateLimiter = require('./middlewares/rateLimiter');
+// const rateLimiter = require('./middlewares/rateLimiter');
+const {apiLimiter, uploadLimiter} = require('./middlewares/rateLimiter');
+
 require('dotenv').config();
 
 const app = express();
@@ -11,7 +13,10 @@ const app = express();
 // Security middlewares
 app.use(helmet());
 app.use(cors());
-app.use(rateLimiter);
+// app.use(rateLimiter);
+app.use(apiLimiter);
+app.use('/api/upload', uploadLimiter);
+
 
 // Body parsing
 app.use(express.json());

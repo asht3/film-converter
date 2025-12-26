@@ -19,6 +19,7 @@
       const formData = new FormData();
       formData.append('image', document.getElementById('imageInput').files[0]);
       formData.append('filmType', document.getElementById('filmType').value);
+      formData.append('outputFormat', 'original'); // Preserve format
       
       const response = await fetch('http://localhost:3000/api/invert', {
         method: 'POST',
@@ -26,15 +27,24 @@
       });
       
       if (response.ok) {
+        // Get format from headers
+        const format = response.headers.get('X-Image-Format') || 'jpg';
+        const mimeType = response.headers.get('Content-Type');
+        
         const blob = await response.blob();
         const url = URL.createObjectURL(blob);
-        document.getElementById('result').src = url;
-        document.getElementById('result').style.display = 'block';
         
-        // Optional: trigger download
+        // Display preview (works for JPEG/PNG, not TIFF in browsers)
+        if (mimeType.includes('jpeg') || mimeType.includes('png')) {
+          document.getElementById('result').src = url;
+          document.getElementById('result').style.display = 'block';
+        }
+        
+        // Auto-download with correct extension
+        const filename = `restored.${format}`;
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'restored.jpg';
+        a.download = filename;
         a.click();
       }
     };

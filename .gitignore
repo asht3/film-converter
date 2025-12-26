@@ -2,4 +2,11 @@
 
 node_modules/
 
+# Misc
 docs/notes.txt
+
+# Test files
+tests/
+
+# Error Logs
+logs/
