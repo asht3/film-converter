@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html>
 <body>
   <h2>Test Film Restorer API</h2>
@@ -49,5 +49,192 @@
       }
     };
   </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Negative Film Restorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-film"></i>
+                <h1>Negative<span>Restorer</span></h1>
+            </div>
+            <p class="tagline">Transform your film negatives into vibrant positive images</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section glass-card">
+                <div class="section-header">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Upload Negative</h2>
+                </div>
+                <p class="section-description">Upload your scanned film negative (JPG, PNG, or TIFF)</p>
+                
+                <div class="upload-area" id="drop-area">
+                    <i class="fas fa-file-upload"></i>
+                    <p>Drag & drop your image here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <button class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                        Browse Files
+                    </button>
+                </div>
+                
+                <div class="upload-info">
+                    <div class="info-item">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Max file size: 10MB</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Processing: 2-10 seconds</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preview Section -->
+            <section class="preview-section glass-card">
+                <div class="section-header">
+                    <i class="fas fa-images"></i>
+                    <h2>Before & After</h2>
+                </div>
+                
+                <div class="comparison-container">
+                    <!-- Before Image -->
+                    <div class="image-card">
+                        <div class="image-header">
+                            <h3><i class="fas fa-camera"></i> Original Negative</h3>
+                            <span class="badge negative">NEGATIVE</span>
+                        </div>
+                        <div class="image-placeholder" id="before-image">
+                            <i class="fas fa-image"></i>
+                            <p>Uploaded image will appear here</p>
+                        </div>
+                        <div class="image-stats">
+                            <div class="stat">
+                                <i class="fas fa-expand"></i>
+                                <span>--</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-weight-hanging"></i>
+                                <span>-- KB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Divider -->
+                    <div class="comparison-divider">
+                        <div class="divider-line"></div>
+                        <div class="divider-icon">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="divider-label">CONVERSION</div>
+                    </div>
+
+                    <!-- After Image -->
+                    <div class="image-card">
+                        <div class="image-header">
+                            <h3><i class="fas fa-sun"></i> Restored Positive</h3>
+                            <span class="badge positive">POSITIVE</span>
+                        </div>
+                        <div class="image-placeholder" id="preview-image">
+                            <i class="fas fa-magic"></i>
+                            <p>Processed image will appear here</p>
+                        </div>
+                        <div class="image-stats">
+                            <div class="stat">
+                                <i class="fas fa-expand"></i>
+                                <span>--</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-weight-hanging"></i>
+                                <span>-- KB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processing Controls -->
+                <div class="processing-controls">
+                    <div class="process-btns">
+                        <button class="process-btn" onclick="processImage()" disabled>
+                            <i class="fas fa-play-circle"></i> Process Image
+                        </button>
+                        <button class="download-btn" onclick="downloadImage()" disabled>
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    
+                    <div class="progress-container" id="progress-container" style="display: none;">
+                        <div class="progress-header">
+                            <span>Processing</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-time">
+                            <i class="fas fa-clock"></i>
+                            <span id="time-estimate">Estimating time...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Film Options -->
+            <section class="options-section glass-card">
+                <div class="section-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h2>Film Options</h2>
+                </div>
+                
+                <div class="options-grid">
+                    <div class="option">
+                        <label for="filmType">
+                            <i class="fas fa-film"></i> Film Type
+                        </label>
+                        <select id="filmType">
+                            <option value="color">Color Negative</option>
+                            <option value="bw">Black & White</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <i class="fas fa-code"></i>
+                    <p>Film Restorer API • Powered by Node.js & Sharp</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                    <a href="#"><i class="fas fa-github"></i> GitHub</a>
+                </div>
+            </div>
+            <div class="status-bar">
+                <div class="status-indicator" id="status-indicator"></div>
+                <span id="status-text">Ready to upload</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
