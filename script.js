@@ -3,8 +3,11 @@ const dropArea = document.getElementById('drop-area');
 const fileInput = document.getElementById('fileInput');
 const beforeImage = document.getElementById('before-image');
 const previewImage = document.getElementById('preview-image');
-const processBtn = document.querySelector('.process-btn');
-const downloadBtn = document.querySelector('.download-btn');
+// const processBtn = document.querySelector('.process-btn');
+// const downloadBtn = document.querySelector('.download-btn');
+const processBtn = document.getElementById('processBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const browseBtn = document.getElementById('browseBtn');
 const progressContainer = document.getElementById('progress-container');
 const progressFill = document.getElementById('progress-fill');
 const progressPercent = document.getElementById('progress-percent');
@@ -109,6 +112,30 @@ function updateImageStats(section, file) {
             img.src = file;
         }
     }
+}
+
+if (browseBtn) {
+    browseBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        console.log('Browse button clicked');
+        fileInput.click();
+    });
+}
+
+// Process button click
+if (processBtn) {
+    processBtn.addEventListener('click', function() {
+        console.log('Process button clicked');
+        processImage();
+    });
+}
+
+// Download button click  
+if (downloadBtn) {
+    downloadBtn.addEventListener('click', function() {
+        console.log('Download button clicked');
+        downloadImage();
+    });
 }
 
 // Drag and drop functionality

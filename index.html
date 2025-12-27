@@ -34,7 +34,10 @@
                     <p>Drag & drop your image here</p>
                     <p class="upload-subtext">or click to browse</p>
                     <input type="file" id="fileInput" accept="image/*" hidden>
-                    <button class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                    <!-- <button class="browse-btn" onclick="document.getElementById('fileInput').click()">
+                        Browse Files
+                    </button> -->
+                    <button class="browse-btn" id="browseBtn">
                         Browse Files
                     </button>
                 </div>
@@ -116,12 +119,18 @@
                 <!-- Processing Controls -->
                 <div class="processing-controls">
                     <div class="process-btns">
-                        <button class="process-btn" onclick="processImage()" disabled>
+                        <!-- <button class="process-btn" onclick="processImage()" disabled>
+                            <i class="fas fa-play-circle"></i> Process Image
+                        </button> -->
+                        <button class="process-btn" id="processBtn" disabled>
                             <i class="fas fa-play-circle"></i> Process Image
                         </button>
-                        <button class="download-btn" onclick="downloadImage()" disabled>
+                        <button class="download-btn" id="downloadBtn" disabled>
                             <i class="fas fa-download"></i> Download
                         </button>
+                        <!-- <button class="download-btn" onclick="downloadImage()" disabled>
+                            <i class="fas fa-download"></i> Download
+                        </button> -->
                     </div>
                     
                     <div class="progress-container" id="progress-container" style="display: none;">
