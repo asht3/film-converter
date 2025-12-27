@@ -3,8 +3,6 @@ const dropArea = document.getElementById('drop-area');
 const fileInput = document.getElementById('fileInput');
 const beforeImage = document.getElementById('before-image');
 const previewImage = document.getElementById('preview-image');
-// const processBtn = document.querySelector('.process-btn');
-// const downloadBtn = document.querySelector('.download-btn');
 const processBtn = document.getElementById('processBtn');
 const downloadBtn = document.getElementById('downloadBtn');
 const browseBtn = document.getElementById('browseBtn');
@@ -16,36 +14,6 @@ const statusText = document.getElementById('status-text');
 
 let uploadedFile = null;
 let processedImageUrl = null;
-
-// Add at the beginning of script.js
-console.log('Script loaded!');
-
-// Debug upload button
-// document.addEventListener('DOMContentLoaded', function() {
-//     console.log('DOM loaded');
-    
-//     const browseBtn = document.querySelector('.browse-btn');
-//     const fileInput = document.getElementById('fileInput');
-    
-//     if (browseBtn) {
-//         console.log('Browse button found');
-//         browseBtn.addEventListener('click', function(e) {
-//             console.log('Browse button clicked');
-//             e.preventDefault();
-//             if (fileInput) {
-//                 fileInput.click();
-//             }
-//         });
-//     } else {
-//         console.error('Browse button NOT found!');
-//     }
-    
-//     if (fileInput) {
-//         fileInput.addEventListener('change', function() {
-//             console.log('File selected:', this.files[0]);
-//         });
-//     }
-// });
 
 // Update status
 function updateStatus(message, type = 'info') {

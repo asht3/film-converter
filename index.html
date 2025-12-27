@@ -16,7 +16,7 @@
                 <i class="fas fa-film"></i>
                 <h1>Negative<span>Restorer</span></h1>
             </div>
-            <p class="tagline">Transform your film negatives into vibrant positive images</p>
+            <p class="tagline">Transform your film negatives</p>
         </header>
 
         <!-- Main Content -->
@@ -27,7 +27,7 @@
                     <i class="fas fa-cloud-upload-alt"></i>
                     <h2>Upload Negative</h2>
                 </div>
-                <p class="section-description">Upload your scanned film negative (JPG, PNG, or TIFF)</p>
+                <p class="section-description">Upload your scanned film negative (JPG, PNG, or JPEG)</p>
                 
                 <div class="upload-area" id="drop-area">
                     <i class="fas fa-file-upload"></i>
@@ -50,6 +50,26 @@
                     <div class="info-item">
                         <i class="fas fa-clock"></i>
                         <span>Processing: 2-10 seconds</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Film Options -->
+            <section class="options-section glass-card">
+                <div class="section-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h2>Film Options</h2>
+                </div>
+                
+                <div class="options-grid">
+                    <div class="option">
+                        <label for="filmType">
+                            <i class="fas fa-film"></i> Film Type
+                        </label>
+                        <select id="filmType">
+                            <option value="color_negative">Color Negative</option>
+                            <option value="bw">Black & White</option>
+                        </select>
                     </div>
                 </div>
             </section>
@@ -96,8 +116,8 @@
                     <!-- After Image -->
                     <div class="image-card">
                         <div class="image-header">
-                            <h3><i class="fas fa-sun"></i> Restored Positive</h3>
-                            <span class="badge positive">POSITIVE</span>
+                            <h3><i class="fas fa-sun"></i> Restored Image</h3>
+                            <span class="badge positive">RESTORED</span>
                         </div>
                         <div class="image-placeholder" id="preview-image">
                             <i class="fas fa-magic"></i>
@@ -148,30 +168,15 @@
                     </div>
                 </div>
             </section>
-
-            <!-- Film Options -->
-            <section class="options-section glass-card">
-                <div class="section-header">
-                    <i class="fas fa-sliders-h"></i>
-                    <h2>Film Options</h2>
-                </div>
-                
-                <div class="options-grid">
-                    <div class="option">
-                        <label for="filmType">
-                            <i class="fas fa-film"></i> Film Type
-                        </label>
-                        <select id="filmType">
-                            <option value="color_negative">Color Negative</option>
-                            <option value="bw">Black & White</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
         </main>
 
         <!-- Footer -->
         <footer class="footer">
+            <div class="status-bar">
+                <div class="status-indicator" id="status-indicator"></div>
+                <span id="status-text">Ready to upload</span>
+            </div>
+            <br>
             <div class="footer-content">
                 <div class="footer-info">
                     <i class="fas fa-code"></i>
@@ -181,10 +186,7 @@
                     <a href="#"><i class="fas fa-github"></i> GitHub</a>
                 </div>
             </div>
-            <div class="status-bar">
-                <div class="status-indicator" id="status-indicator"></div>
-                <span id="status-text">Ready to upload</span>
-            </div>
+            
         </footer>
     </div>
 
