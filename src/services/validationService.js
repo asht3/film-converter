@@ -7,10 +7,10 @@ class ValidationService {
     this.filmTypes = [
       'color_negative',
       'bw',
-      'slide',
-      'kodak_portra',
-      'fuji_superia',
-      'ilford_hp5'
+      // 'slide',
+      // 'kodak_portra',
+      // 'fuji_superia',
+      // 'ilford_hp5'
     ];
 
     // Joi schemas for validation

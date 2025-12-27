@@ -147,6 +147,7 @@ function handleFiles(files) {
 }
 
 // Process image
+// Process image
 async function processImage() {
     if (!uploadedFile) {
         updateStatus('Please upload an image first', 'error');
@@ -176,11 +177,13 @@ async function processImage() {
         // Get options
         const filmType = document.getElementById('filmType').value;
         formData.append('filmType', filmType);
+        formData.append('outputFormat', 'original');
         
         // Send to API
         const response = await fetch('http://localhost:3000/api/invert', {
             method: 'POST',
-            body: formData
+            body: formData,
+            // mode: 'cors',
         });
         
         clearInterval(progressInterval);
@@ -188,8 +191,19 @@ async function processImage() {
         progressPercent.textContent = '100%';
         
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            // Get more error details
+            let errorText = '';
+            try {
+                errorText = await response.text();
+            } catch (e) {
+                errorText = 'Could not read error response';
+            }
+            throw new Error(`HTTP error! status: ${response.status} - ${errorText}`);
         }
+        
+        // Check content type
+        const contentType = response.headers.get('content-type');
+        console.log('Response content type:', contentType);
         
         const blob = await response.blob();
         processedImageUrl = URL.createObjectURL(blob);

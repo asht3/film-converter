@@ -27,15 +27,15 @@ router.post('/invert',
 // );
 
 // Film profiles endpoint (future feature)
-router.get('/profiles',
-  apiLimiter,
-  filmController.getFilmProfiles
-);
+// router.get('/profiles',
+//   apiLimiter,
+//   filmController.getFilmProfiles
+// );
 
 // Add custom film profile (future feature)
-router.post('/profiles',
-  apiLimiter,
-  filmController.addFilmProfile
-);
+// router.post('/profiles',
+//   apiLimiter,
+//   filmController.addFilmProfile
+// );
 
 module.exports = router;
