@@ -14,6 +14,36 @@ const statusText = document.getElementById('status-text');
 let uploadedFile = null;
 let processedImageUrl = null;
 
+// Add at the beginning of script.js
+console.log('Script loaded!');
+
+// Debug upload button
+// document.addEventListener('DOMContentLoaded', function() {
+//     console.log('DOM loaded');
+    
+//     const browseBtn = document.querySelector('.browse-btn');
+//     const fileInput = document.getElementById('fileInput');
+    
+//     if (browseBtn) {
+//         console.log('Browse button found');
+//         browseBtn.addEventListener('click', function(e) {
+//             console.log('Browse button clicked');
+//             e.preventDefault();
+//             if (fileInput) {
+//                 fileInput.click();
+//             }
+//         });
+//     } else {
+//         console.error('Browse button NOT found!');
+//     }
+    
+//     if (fileInput) {
+//         fileInput.addEventListener('change', function() {
+//             console.log('File selected:', this.files[0]);
+//         });
+//     }
+// });
+
 // Update status
 function updateStatus(message, type = 'info') {
     statusText.textContent = message;
@@ -180,10 +210,9 @@ async function processImage() {
         formData.append('outputFormat', 'original');
         
         // Send to API
-        const response = await fetch('http://localhost:3000/api/invert', {
+        const response = await fetch('/api/invert', {
             method: 'POST',
-            body: formData,
-            // mode: 'cors',
+            body: formData
         });
         
         clearInterval(progressInterval);

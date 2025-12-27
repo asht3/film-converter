@@ -1,57 +1,3 @@
-<!-- <!DOCTYPE html>
-<html>
-<body>
-  <h2>Test Film Restorer API</h2>
-  <form id="uploadForm">
-    <input type="file" id="imageInput" accept="image/*" required>
-    <select id="filmType">
-      <option value="color_negative">Color Negative</option>
-      <option value="bw">Black & White</option>
-    </select>
-    <button type="submit">Process</button>
-  </form>
-  <img id="result" style="max-width: 500px; display: none;">
-  
-  <script>
-    document.getElementById('uploadForm').onsubmit = async (e) => {
-      e.preventDefault();
-      
-      const formData = new FormData();
-      formData.append('image', document.getElementById('imageInput').files[0]);
-      formData.append('filmType', document.getElementById('filmType').value);
-      formData.append('outputFormat', 'original'); // Preserve format
-      
-      const response = await fetch('http://localhost:3000/api/invert', {
-        method: 'POST',
-        body: formData
-      });
-      
-      if (response.ok) {
-        // Get format from headers
-        const format = response.headers.get('X-Image-Format') || 'jpg';
-        const mimeType = response.headers.get('Content-Type');
-        
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        
-        // Display preview (works for JPEG/PNG, not TIFF in browsers)
-        if (mimeType.includes('jpeg') || mimeType.includes('png')) {
-          document.getElementById('result').src = url;
-          document.getElementById('result').style.display = 'block';
-        }
-        
-        // Auto-download with correct extension
-        const filename = `restored.${format}`;
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        a.click();
-      }
-    };
-  </script>
-</body>
-</html> -->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -188,7 +134,7 @@
                         </div>
                         <div class="progress-time">
                             <i class="fas fa-clock"></i>
-                            <span id="time-estimate">Estimating time...</span>
+                            <span id="time-estimate">Loading...</span>
                         </div>
                     </div>
                 </div>
@@ -220,11 +166,9 @@
             <div class="footer-content">
                 <div class="footer-info">
                     <i class="fas fa-code"></i>
-                    <p>Film Restorer API • Powered by Node.js & Sharp</p>
+                    <p>Film Restorer API • Powered by Node.js</p>
                 </div>
                 <div class="footer-links">
-                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
-                    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
                     <a href="#"><i class="fas fa-github"></i> GitHub</a>
                 </div>
             </div>
