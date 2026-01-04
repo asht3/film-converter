@@ -24,19 +24,6 @@ const filmProfiles = {
     ],
     baseDensity: 0.3,
     orangeMask: false
-  },
-  
-  // Slide film (E-6 process) - already positive, just needs adjustment
-  slide: {
-    name: 'Slide Film',
-    description: 'E-6 process slide film (already positive)',
-    matrix: [
-      [1.2, -0.1, -0.05],
-      [0.05, 1.15, -0.1],
-      [-0.1, -0.05, 1.25]
-    ],
-    baseDensity: 0.2,
-    orangeMask: false
   }
 };
 
