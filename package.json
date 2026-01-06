@@ -45,14 +45,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asht3/negative-film-inverter.git"
+    "url": "git+https://github.com/asht3/negative-film-restorer.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/asht3/negative-film-inverter/issues"
+    "url": "https://github.com/asht3/negative-film-restorer/issues"
   },
-  "homepage": "https://github.com/asht3/negative-film-inverter#readme"
+  "homepage": "https://github.com/asht3/negative-film-restorer#readme"
 }
