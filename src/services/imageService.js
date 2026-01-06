@@ -108,28 +108,28 @@ class ImageService {
     }
 
   /**
-   * Save image to temporary storage (optional)
+   * Save image to temporary storage
    * @param {Buffer} buffer - Image buffer
    * @param {string} filename - Output filename
    * @returns {Promise<string>} - Path to saved file
    */
-  async saveToTemp(buffer, filename) {
-    const tempDir = path.join(__dirname, '../../temp');
+  // async saveToTemp(buffer, filename) {
+  //   const tempDir = path.join(__dirname, '../../temp');
     
-    try {
-      // Create temp directory if it doesn't exist
-      await fs.mkdir(tempDir, { recursive: true });
+  //   try {
+  //     // Create temp directory if it doesn't exist
+  //     await fs.mkdir(tempDir, { recursive: true });
 
-      const filePath = path.join(tempDir, filename);
-      await fs.writeFile(filePath, buffer);
+  //     const filePath = path.join(tempDir, filename);
+  //     await fs.writeFile(filePath, buffer);
 
-      logger.debug(`Image saved to temporary storage: ${filePath}`);
-      return filePath;
-    } catch (error) {
-      logger.error(`Failed to save image: ${error.message}`);
-      throw new Error(`Failed to save image: ${error.message}`);
-    }
-  }
+  //     logger.debug(`Image saved to temporary storage: ${filePath}`);
+  //     return filePath;
+  //   } catch (error) {
+  //     logger.error(`Failed to save image: ${error.message}`);
+  //     throw new Error(`Failed to save image: ${error.message}`);
+  //   }
+  // }
 
   /**
    * Clean up temporary files

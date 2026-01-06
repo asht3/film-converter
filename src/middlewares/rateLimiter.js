@@ -15,8 +15,6 @@ const apiLimiter = rateLimit({
   },
   // Skip rate limiting for health checks
   skip: (req) => req.path === '/health',
-  // Optional: Use Redis for distributed rate limiting
-  // store: new RedisStore({ /* redis config */ })
 });
 
 /**
